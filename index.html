@@ -26,6 +26,8 @@
       <a href="#dial">The dial</a>
       <a href="#corpus">Rule book</a>
       <a href="#how">How it works</a>
+      <a href="#results">Results</a>
+      <a href="#limits">Limits</a>
     </nav>
     <button id="motionToggle" class="motion-toggle" type="button" aria-pressed="false">Low motion: off</button>
   </div>
@@ -455,6 +457,119 @@
           <h3>Why it fits Future Health</h3>
           <p><strong>Statement #4 — Precision Prevention and Screening:</strong> it identifies people with unmet or elevated risk and connects them to the right pathway at the right time, in Hinglish as well as English — personalized and culturally appropriate.</p>
           <p><strong>Statement #5 — Closing the Screening-to-Care Loop:</strong> every actionable result becomes a structured, documented handoff with clear ownership (the patient carries it to the clinician) and a closed loop — triage → slot → handoff.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS — counted, refusals included -->
+  <section id="results" class="results-section">
+    <div class="wrap">
+      <p class="section-no">07 — Results</p>
+      <h2>Counted results —<br>refusals included.</h2>
+      <p class="lede">The cases this engine will not answer are part of its results, not something to hide. Here is the full count from running the shipped engine over its own published test set — every case, including the five it refuses.</p>
+      <dl class="stats">
+        <div><dt>Cases screened</dt><dd>45</dd></div>
+        <div><dt>Flagged urgent (RED + AMBER)</dt><dd>25</dd></div>
+        <div><dt>Routed routine (GREEN + BLUE)</dt><dd>15</dd></div>
+        <div><dt>Refused — cannot triage</dt><dd>5</dd></div>
+      </dl>
+      <p class="fine">Method: the 45 labelled cases published in <code>corpus.js</code> were run through the shipped <code>engine.js</code> on 1 Dec 2026 and the verdicts counted. The cases are ours — written by us to test the rule book, not real patient data. Agreement with our own labels: 45 of 45, with 0 misses. That is a correctness check on the rule book, not a claim about real patients.</p>
+      <div class="how-grid">
+        <div>
+          <h3>Flagged, by colour</h3>
+          <ul>
+            <li><strong>10 RED</strong> — emergency now: chest pain with breathlessness, stroke signs, heavy bleeding, unconsciousness.</li>
+            <li><strong>15 AMBER</strong> — same-day OPD: chest pain alone, high fever, severe stomach pain, repeated vomiting.</li>
+            <li>Two of the 45 verdicts were escalated by a modifier on the way: a child with fever is minimum AMBER, and a fever on day 4 steps up one colour.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Routed normally</h3>
+          <ul>
+            <li><strong>10 GREEN</strong> — routine: mild fever, cold and cough, headache, rash, back pain. Next available slot.</li>
+            <li><strong>5 BLUE</strong> — self-care or a routine checkup at the patient’s convenience: checkups, vaccines, tiredness, small cuts, diet questions.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Refused — and why</h3>
+          <p>Five cases get no colour at all. The engine answers “cannot triage” and tells the patient to see a clinician in person:</p>
+          <ul>
+            <li>“mere baal jhad rahe hain” — no rule in the corpus matches.</li>
+            <li>“I feel strange” — no rule in the corpus matches.</li>
+            <li>“dard” — one word is not enough to sort safely.</li>
+            <li>“kuch samajh nahi aa raha” — no rule in the corpus matches.</li>
+            <li>An empty description — nothing entered, nothing guessed.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE WALK — one patient end to end -->
+  <section id="walk" class="walk-section">
+    <div class="wrap">
+      <p class="section-no">08 — The walk</p>
+      <h2>One patient, walked<br>from words to handoff.</h2>
+      <p class="lede">One visit, followed on this page’s own desk — and the same desk on a case it refuses to answer.</p>
+      <div class="walk-grid">
+        <figure class="plate">
+          <img src="walk/01-intake.jpg" alt="Intake form with the symptoms “pet me tez dard” typed in" loading="lazy">
+          <figcaption><strong>1 · The patient writes.</strong> “Pet me tez dard” — severe stomach pain, in the Hinglish patients actually use. Nothing is sent anywhere; the rule book runs on this page.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="walk/02-verdict.jpg" alt="AMBER verdict card naming the matched rule, the same-day slot advice and the doctor handoff" loading="lazy">
+          <figcaption><strong>2 · The verdict names its rule.</strong> AMBER — urgent, same-day slot. The card shows the exact rule that matched, the words it matched, and the handoff the patient carries to the doctor.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="walk/03-refusal.jpg" alt="“Cannot triage” verdict card for symptoms outside the rule book" loading="lazy">
+          <figcaption><strong>3 · And when it cannot, it says so.</strong> “Mere baal jhad rahe hain” matches no rule. The desk returns “cannot triage” — no guessed colour — and tells the patient to see a clinician in person and describe exactly what they feel.</figcaption>
+        </figure>
+      </div>
+      <p class="fine">Screenshots taken 1 Dec 2026 from this build’s own controls, using the app’s own scripted cases (the “AMBER case” and “refusal case” buttons under the intake). Sample symptoms come from the published labelled set — not real patients.</p>
+    </div>
+  </section>
+
+  <!-- JUDGE'S PATH -->
+  <section id="judgepath" class="judge-section">
+    <div class="wrap">
+      <p class="section-no">09 — Judge’s path</p>
+      <h2>Five minutes, in this order.</h2>
+      <ol class="steps">
+        <li><strong>1 · Run a flagged case.</strong> At the <a href="#intake">intake</a>, press “an AMBER case”. The verdict names the rule that matched — nothing is a black box.</li>
+        <li><strong>2 · Run the refusal.</strong> Press “a refusal case”. The engine answers “cannot triage” instead of guessing a colour. That refusal is a designed outcome, counted in the results above.</li>
+        <li><strong>3 · Read the count.</strong> The <a href="#results">Results</a> section counts all 45 labelled cases — flagged, routine and refused — with the method printed next to the numbers.</li>
+        <li><strong>4 · Check the book, then re-run.</strong> Every rule sits in the <a href="#corpus">rule book</a>. In the repo, <code>node tests/test.js</code> re-runs the whole set: 39 checks, all passing.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- HONEST LIMITS -->
+  <section id="limits" class="limits-section">
+    <div class="wrap">
+      <p class="section-no">10 — Honest limits</p>
+      <h2>Honest limits.</h2>
+      <div class="how-grid">
+        <div>
+          <h3>A rule book, not a model</h3>
+          <ul>
+            <li>34 written rules, 4 combination rules, listed modifiers. No learning, no inference, no API — the same words always get the same verdict.</li>
+            <li>If a symptom is not in the book, the engine refuses. That is deliberate — and it means real symptoms can be refused.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Not a diagnosis</h3>
+          <ul>
+            <li>It sorts urgency for OPD flow only. It never diagnoses, never prescribes, never replaces a clinician.</li>
+            <li>It has not been reviewed or endorsed by any clinician, clinic or health authority.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Measured on our own words</h3>
+          <ul>
+            <li>The 45 test cases were written by us. 45 of 45 is agreement with our own labels — not accuracy on real patients, and not clinical validation.</li>
+            <li>Vitals and answers are patient-entered and unverified — the engine believes what it is told. Everything typed stays in this browser.</li>
+          </ul>
         </div>
       </div>
     </div>

@@ -418,3 +418,14 @@ html[data-low-motion="true"] { scroll-behavior: auto; }
   #pSummaryText { visibility: visible; position: absolute; top: 0; left: 0; width: 100%; }
   .handoff-actions { display: none; }
 }
+
+/* ---------- winner pass: results / walk / judge path / limits ---------- */
+.results-section, .judge-section { border-bottom: 1px solid var(--rule); }
+.walk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 8px 0 16px; }
+.plate { margin: 0; border: 2px solid var(--rule-strong); background: var(--card); }
+.plate img { width: 100%; height: auto; display: block; border-bottom: 1px solid var(--rule); }
+.plate figcaption { padding: 14px 16px; font-size: 14.5px; color: var(--ink-soft); }
+.plate figcaption strong { color: var(--ink); display: block; margin-bottom: 4px; }
+@media (max-width: 960px) {
+  .walk-grid { grid-template-columns: 1fr; }
+}
